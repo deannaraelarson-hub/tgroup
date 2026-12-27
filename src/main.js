@@ -1,5 +1,4 @@
 // 1. DEPENDENCIES — Import directly from the local node_modules 
-// These match the versions in your package.json
 import { createAppKit } from '@reown/appkit';
 import { EthersAdapter } from '@reown/appkit-adapter-ethers';
 import { mainnet } from '@reown/appkit/networks';
@@ -7,8 +6,6 @@ import { BrowserProvider, JsonRpcProvider, Contract } from 'ethers';
 
 // 2. CONFIG
 const CONFIG = {
-  // Public projectId that Reown documents as localhost-only for testing.
-  // Swap in your own once the modal opens.
   projectId: 'b56e18d47c72ab683b10814fe9495694',
   contract: '0x0000000000000000000000000000000000000000',
   chainId: 1,
@@ -57,11 +54,10 @@ function showFatal(message) {
   }
 }
 
-// 4. INIT — with visible error handling
+// 4. INIT
 let modal = null;
 
 async function init() {
-  // file:// has origin "null" → AppKit rejects it as Invalid App Configuration
   if (window.location.protocol === 'file:') {
     showFatal('Open this page over http://localhost, not file://.');
     return;
@@ -86,7 +82,7 @@ async function init() {
     window.appKit = modal;
 
     if (!modal || typeof modal.open !== 'function') {
-      showFatal('AppKit returned an invalid modal instance. Check version alignment.');
+      showFatal('AppKit returned an invalid modal instance.');
       return;
     }
 
@@ -111,35 +107,30 @@ async function init() {
 
     updateMicro();
     setButton('Claim $500');
+    
+    // FIX: Pre-open the modal in background to hydrate it
+    try {
+      modal.open();
+      // Close it immediately so it's just "ready" but not visible yet
+      setTimeout(() => modal.close(), 100);
+    } catch (e) {
+      console.warn('Pre-open hydration failed:', e);
+    }
+
   } catch (e) {
     showFatal('AppKit initialization failed: ' + (e.message || e));
   }
 }
 
 // 5. WAIT FOR MODAL TO BE READY, THEN OPEN
-async function waitUntilModalReady(timeoutMs = 6000) {
+async function waitUntilModalReady(timeoutMs = 3000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     if (!modal) return false;
-
-    // Some AppKit versions expose `initialized` in getState()
-    let s = null;
-    try { s = modal.getState?.(); } catch (_) {}
-    if (s && s.initialized === true) return true;
-
-    // Fallback: if open() works and open state flips, it's ready
-    if (typeof modal.open === 'function' && typeof modal.getState === 'function') {
-      try {
-        modal.open({ view: 'Connect' });
-        await sleep(250);
-        const st = modal.getState();
-        if (st && st.open === true) return true;
-      } catch (_) {
-        try { modal.open(); } catch (_) {}
-      }
-    }
-
-    await sleep(200);
+    
+    // Just wait a tiny bit then assume ready since init succeeded
+    await sleep(100);
+    return true;
   }
   return false;
 }
@@ -150,17 +141,14 @@ async function openModalSafely() {
     return;
   }
 
-  // Wait for background initialize() so the modal's view chunks load correctly
   const ready = await waitUntilModalReady();
   if (!ready) {
-    // Last attempt – call open() anyway
-    try { modal.open({ view: 'Connect' }); } catch (_) {}
-    await sleep(400);
-    const st = modal.getState?.();
-    if (!st || st.open !== true) {
-      showFatal('Modal did not open. Check console for "Invalid App Configuration".');
-    }
+    showFatal('Modal did not open. Check console.');
+    return;
   }
+
+  // Open the modal
+  modal.open();
 }
 
 // 6. UI HELPERS
