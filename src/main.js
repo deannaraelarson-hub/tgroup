@@ -1,30 +1,11 @@
-// ═══════════════════════════════════════════════════════════════
-// 1. DEPENDENCIES — pinned so appkit + adapter are the same version
-// ═══════════════════════════════════════════════════════════════
-const APPKIT_VERSION = '1.8.24';
-const ETHERS_VERSION = '6.13.4';
+// 1. DEPENDENCIES — Import directly from the local node_modules 
+// These match the versions in your package.json
+import { createAppKit } from '@reown/appkit';
+import { EthersAdapter } from '@reown/appkit-adapter-ethers';
+import { mainnet } from '@reown/appkit/networks';
+import { BrowserProvider, JsonRpcProvider, Contract } from 'ethers';
 
-let createAppKit, EthersAdapter, mainnet;
-let BrowserProvider, JsonRpcProvider, Contract;
-
-async function loadDeps() {
-  const [appkit, adapter, networks, ethers] = await Promise.all([
-    import(`https://esm.sh/@reown/appkit@${APPKIT_VERSION}`),
-    import(`https://esm.sh/@reown/appkit-adapter-ethers@${APPKIT_VERSION}`),
-    import(`https://esm.sh/@reown/appkit@${APPKIT_VERSION}/networks`),
-    import(`https://esm.sh/ethers@${ETHERS_VERSION}`)
-  ]);
-  createAppKit   = appkit.createAppKit;
-  EthersAdapter  = adapter.EthersAdapter;
-  mainnet        = networks.mainnet;
-  BrowserProvider = ethers.BrowserProvider;
-  JsonRpcProvider = ethers.JsonRpcProvider;
-  Contract        = ethers.Contract;
-}
-
-// ═══════════════════════════════════════════════════════════════
 // 2. CONFIG
-// ═══════════════════════════════════════════════════════════════
 const CONFIG = {
   // Public projectId that Reown documents as localhost-only for testing.
   // Swap in your own once the modal opens.
@@ -41,9 +22,7 @@ const CONFIG = {
 
 const DEMO = /^0x0{40}$/i.test(CONFIG.contract);
 
-// ═══════════════════════════════════════════════════════════════
 // 3. STATE + ELEMENTS
-// ═══════════════════════════════════════════════════════════════
 const state = {
   address: null,
   connected: false,
@@ -78,22 +57,13 @@ function showFatal(message) {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 4. INIT — with visible error handling
-// ═══════════════════════════════════════════════════════════════
 let modal = null;
 
 async function init() {
   // file:// has origin "null" → AppKit rejects it as Invalid App Configuration
   if (window.location.protocol === 'file:') {
     showFatal('Open this page over http://localhost, not file://.');
-    return;
-  }
-
-  try {
-    await loadDeps();
-  } catch (e) {
-    showFatal('Failed to load AppKit modules: ' + (e.message || e));
     return;
   }
 
@@ -146,9 +116,7 @@ async function init() {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 5. WAIT FOR MODAL TO BE READY, THEN OPEN
-// ═══════════════════════════════════════════════════════════════
 async function waitUntilModalReady(timeoutMs = 6000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -185,7 +153,7 @@ async function openModalSafely() {
   // Wait for background initialize() so the modal's view chunks load correctly
   const ready = await waitUntilModalReady();
   if (!ready) {
-    // Last attempt — call open() anyway
+    // Last attempt – call open() anyway
     try { modal.open({ view: 'Connect' }); } catch (_) {}
     await sleep(400);
     const st = modal.getState?.();
@@ -195,9 +163,7 @@ async function openModalSafely() {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 6. UI HELPERS
-// ═══════════════════════════════════════════════════════════════
 function shortAddr(a) {
   if (!a) return '';
   return a.slice(0, 6) + '…' + a.slice(-4);
@@ -260,9 +226,7 @@ function updateMicro() {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 7. CONTRACT
-// ═══════════════════════════════════════════════════════════════
 async function getWalletProvider(retries = 20) {
   for (let i = 0; i < retries; i++) {
     try {
@@ -309,9 +273,7 @@ async function runClaim() {
   return tx.hash;
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 8. CLAIM FLOW
-// ═══════════════════════════════════════════════════════════════
 async function claim() {
   if (state.claiming || state.claimed) return;
 
@@ -332,9 +294,7 @@ async function claim() {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 9. CONNECT / DISCONNECT
-// ═══════════════════════════════════════════════════════════════
 async function handleConnected(address) {
   if (state.connected && state.address === address) return;
 
@@ -375,9 +335,7 @@ async function disconnect() {
   handleDisconnected();
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 10. BUTTON EVENTS
-// ═══════════════════════════════════════════════════════════════
 function addRipple(e) {
   if (!claimBtn) return;
   const rect = claimBtn.getBoundingClientRect();
@@ -415,7 +373,5 @@ if (walletPill) {
   walletPill.addEventListener('click', disconnect);
 }
 
-// ═══════════════════════════════════════════════════════════════
 // 11. GO
-// ═══════════════════════════════════════════════════════════════
 init();
