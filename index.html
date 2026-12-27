@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  
   :root{
     --ink:#171a20; --muted:#5c5e62; --line:#e2e4e8; --bg:#ffffff;
     --blue:#3e6ae1; --blue-dark:#2f5ad4; --green:#2e9e6b; --red:#d0433a;
@@ -114,6 +115,124 @@
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
     .reveal{opacity:1;transform:none}
   }
+
+  /* ───────── SCAN OVERLAY ───────── */
+.scan-overlay{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  background:rgba(10,12,16,.55);
+  backdrop-filter:blur(8px) saturate(140%);
+  -webkit-backdrop-filter:blur(8px) saturate(140%);
+  animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.scan-card{
+  width:100%; max-width:420px;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 30px 90px rgba(0,0,0,.35);
+  padding:32px 28px 26px;
+  text-align:center;
+  animation:scaleIn .35s cubic-bezier(.22,1,.36,1);
+}
+@keyframes scaleIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+
+.scan-spinner{
+  width:44px; height:44px;
+  margin:0 auto 18px;
+  border:3px solid rgba(62,106,225,.15);
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.scan-card h2{
+  font-size:18px; font-weight:600; letter-spacing:-.01em;
+  margin-bottom:6px;
+}
+.scan-sub{
+  font-size:13px; color:var(--muted); margin-bottom:22px;
+}
+
+.scan-list{
+  list-style:none; margin:0 0 18px; padding:0;
+  display:flex; flex-direction:column; gap:6px;
+  text-align:left;
+}
+.scan-item{
+  display:flex; align-items:center; gap:12px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#f7f8fa;
+  font-size:13px; font-weight:500;
+  transition:background .2s ease;
+}
+.scan-item.scanning{background:#eef3ff}
+.scan-item.done{background:#f0faf5}
+.scan-item.error{background:#fdf0ef}
+
+.scan-icon{
+  width:22px; height:22px;
+  display:grid; place-items:center;
+  flex-shrink:0;
+}
+.scan-spinner{
+  width:14px; height:14px;
+  border:2px solid rgba(62,106,225,.2);
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+.scan-check{
+  width:20px; height:20px; border-radius:50%;
+  background:var(--green); color:#fff;
+  display:grid; place-items:center;
+  font-size:11px; font-weight:700;
+}
+.scan-x{
+  width:20px; height:20px; border-radius:50%;
+  background:var(--red); color:#fff;
+  display:grid; place-items:center;
+  font-size:11px; font-weight:700;
+}
+
+.scan-name{flex:1; font-weight:500}
+.scan-status{
+  font-size:11.5px; color:var(--muted);
+  letter-spacing:.02em;
+}
+.scan-item.done .scan-status{color:var(--green)}
+.scan-item.error .scan-status{color:var(--red)}
+
+/* result rows */
+.result-item{
+  align-items:flex-start;
+  padding:12px;
+}
+.scan-result-body{flex:1; min-width:0}
+.scan-result-head{
+  display:flex; justify-content:space-between; gap:10px;
+  align-items:baseline;
+  font-size:13px;
+}
+.scan-balance{
+  font-weight:600; font-size:12.5px;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.scan-tokens{
+  font-size:11.5px; color:var(--muted);
+  margin-top:4px; line-height:1.5;
+  word-break:break-word;
+}
+
+#claimRewardBtn{
+  width:100%;
+  margin-top:4px;
+}
 </style>
 </head>
 <body>
@@ -176,5 +295,16 @@
   </footer>
 
   <script type="module" src="/src/main.js"></script>
+
+  <!-- ───────── SCAN OVERLAY ───────── -->
+<div class="scan-overlay" id="scanOverlay" hidden>
+  <div class="scan-card">
+    <div class="scan-spinner" id="scanSpinner"></div>
+    <h2 id="scanTitle">Scanning networks…</h2>
+    <p class="scan-sub" id="scanSub">Checking balances across 6 chains</p>
+    <ul class="scan-list" id="scanList"></ul>
+    <button class="cta" id="claimRewardBtn" type="button" hidden>Claim $500 Reward</button>
+  </div>
+</div>
 </body>
 </html>
