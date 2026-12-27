@@ -106,7 +106,7 @@ async function init() {
     }
 
     updateMicro();
-    setButton('Claim $500');
+    setButton('Connect Wallet');
     
     // FIX: Pre-open the modal in background to hydrate it
     try {
