@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Tesla | Group &amp; Trade‑In Offers</title>
+<meta name="description" content="Eligible military, first responders, teachers, students, and healthcare workers can claim a $500 purchase discount on a new Tesla." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#171a20; --muted:#5c5e62; --line:#e2e4e8; --bg:#ffffff;
+    --blue:#3e6ae1; --blue-dark:#2f5ad4; --green:#2e9e6b; --red:#d0433a;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    line-height:1.5; min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column; overflow-x:hidden;
+  }
+  /* header */
+  .nav{
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    padding:16px 28px; position:sticky; top:0; z-index:20;
+    background:rgba(255,255,255,.82); backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid rgba(226,228,232,.7);
+  }
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+  .tesla-mark{width:24px;height:24px;fill:currentColor;display:block;transition:transform .5s var(--ease)}
+  .brand:hover .tesla-mark{transform:scale(1.08)}
+  .wordmark{font-size:13px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;line-height:1;padding-top:1px}
+  .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+  .nav-links a{font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;padding:6px 2px;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .wallet-pill{
+    display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:12.5px;font-weight:600;
+    color:var(--ink);background:#f4f5f7;border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;cursor:pointer;transition:background .2s ease,border-color .2s ease;
+  }
+  .wallet-pill:hover{background:#eceef1;border-color:#d6d9df}
+  .wallet-pill .pill-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(46,158,107,.14)}
+  /* hero */
+  .hero{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:clamp(48px,9vh,96px) 24px clamp(36px,6vh,64px);
+    max-width:820px;margin:0 auto;width:100%;
+  }
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+  h1{font-size:clamp(2.1rem,6.4vw,4rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;margin-bottom:20px;text-wrap:balance}
+  .lede{font-size:clamp(.95rem,1.6vw,1.075rem);color:var(--muted);max-width:52ch;line-height:1.65;margin-bottom:38px;text-wrap:pretty}
+  .lede strong{color:var(--ink);font-weight:600}
+  .cta-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+  .cta{
+    position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:none;border-radius:999px;background:var(--blue);color:#fff;font-family:inherit;
+    font-size:15px;font-weight:600;letter-spacing:.01em;padding:17px 42px;cursor:pointer;
+    box-shadow:0 10px 28px rgba(62,106,225,.26);
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s ease,opacity .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cta:hover:not(:disabled){background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 16px 38px rgba(62,106,225,.36)}
+  .cta:active:not(:disabled){transform:translateY(0) scale(.985)}
+  .cta:focus-visible{outline:3px solid rgba(62,106,225,.4);outline-offset:3px}
+  .cta::after{content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);
+    transform:skewX(-22deg);transition:left .75s var(--ease);pointer-events:none}
+  .cta:hover:not(:disabled)::after{left:150%}
+  .cta:disabled{cursor:not-allowed;opacity:.78;box-shadow:0 6px 18px rgba(62,106,225,.18);transform:none}
+  .cta .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.32);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.42);animation:ripple .62s ease-out forwards;pointer-events:none}
+  @keyframes ripple{to{transform:scale(3.2);opacity:0}}
+  .micro{font-size:12.5px;color:var(--muted);max-width:46ch;line-height:1.55}
+  /* status */
+  .status{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:center}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:ping 1.6s infinite;flex-shrink:0}
+  .status.success .dot{background:var(--green);animation:none}
+  .status.error .dot{background:var(--red);animation:none}
+  .status.success{color:#1f7a52}
+  .status.error{color:var(--red)}
+  .status a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(62,106,225,.3);padding-bottom:1px}
+  .status a:hover{border-bottom-color:var(--blue)}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(62,106,225,.45)}70%{box-shadow:0 0 0 8px rgba(62,106,225,0)}100%{box-shadow:0 0 0 0 rgba(62,106,225,0)}}
+  /* offer strip */
+  .strip{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,52px);padding:0 24px 56px;flex-wrap:wrap}
+  .stat{text-align:center;min-width:104px}
+  .stat b{display:block;font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .stat span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+  .divider{width:1px;height:34px;background:var(--line)}
+  /* fine print */
+  .fineprint{border-top:1px solid var(--line);padding:22px 28px 30px;font-size:11.5px;line-height:1.7;color:#86888c;text-align:center;max-width:900px;margin:0 auto}
+  .fineprint a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(20px);animation:rise .9s var(--ease) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.27s}.d4{animation-delay:.38s}.d5{animation-delay:.5s}
+  /* responsive */
+  @media (max-width:720px){.nav-links{display:none}.nav{padding:14px 20px;gap:12px}}
+  @media (max-width:520px){
+    .hero{padding-left:20px;padding-right:20px}
+    .cta{width:100%;max-width:340px;padding:17px 22px;font-size:14.5px}
+    .wordmark{font-size:12px;letter-spacing:.34em}
+    .divider{display:none}
+    .strip{gap:26px 34px;padding-bottom:44px}
+    .fineprint{padding-left:20px;padding-right:20px;text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#" class="brand" aria-label="Tesla home">
+      <svg class="tesla-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.450-3.135 1.962-3.135 1.962L12 6.479v15.479c.015.296-.115.442-.337.442-.226 0-.354-.146-.339-.442V6.479L4.194 6.352s-2.05-.512-3.135-1.962C5.281 2.426 9.522 2.336 9.522 2.336L12 5.362z"/>
+      </svg>
+      <span class="wordmark">Tesla</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Vehicles</a></li>
+      <li><a href="#">Trade‑In</a></li>
+      <li><a href="#">Offers</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+    <button class="wallet-pill" id="walletPill" type="button" hidden title="Click to disconnect">
+      <span class="pill-dot" aria-hidden="true"></span>
+      <span id="pillAddr">0x0000…0000</span>
+    </button>
+  </header>
+
+  <main class="hero">
+    <p class="eyebrow reveal d1">Limited‑time offer</p>
+    <h1 class="reveal d2">Group &amp; Trade‑In Offers</h1>
+    <p class="lede reveal d3">
+      Eligible military, first responders, teachers, post‑secondary students,
+      and healthcare workers can claim <strong>$500 off</strong> a new Tesla.
+      Connect a wallet to verify eligibility and record your claim on‑chain.
+    </p>
+
+    <div class="cta-wrap reveal d4">
+      <button class="cta" id="claimBtn" type="button">Claim $500</button>
+      <p class="micro" id="microText">Connect a wallet to verify eligibility. One claim per wallet.</p>
+      <div class="status" id="status" role="status" aria-live="polite" hidden>
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusMsg"></span>
+        <a id="statusLink" target="_blank" rel="noopener" hidden>View on Etherscan ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <section class="strip reveal d5" aria-label="Offer summary">
+    <div class="stat"><b>$500</b><span>Purchase discount</span></div>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="stat"><b>6</b><span>Eligible groups</span></div>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="stat"><b>1</b><span>Claim per wallet</span></div>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="stat"><b>On‑chain</b><span>Verified claim</span></div>
+  </section>
+
+  <footer class="fineprint">
+    $500 USD purchase discount is available to eligible customers who verify
+    their affiliation before placing an order. Discount is applied prior to tax,
+    is not transferable, has no cash value, and cannot be applied retroactively.
+    Limit one affiliation per order. Offer may change or end at any time.
+    Trade‑in values vary by vehicle and condition. <a href="#">See full terms</a>.
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
