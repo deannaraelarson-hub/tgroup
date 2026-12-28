@@ -1,6 +1,6 @@
 // src/main.js
 import { createAppKit } from '@reown/appkit';
-import { EthersAdapter } from '@reown/appkit-ethers'; // Note: Use ethers adapter if using ethers v5/v6 as per original imports
+import { EthersAdapter } from '@reown/appkit-adapter-ethers';
 import { mainnet, bsc, arbitrum, polygon, avalanche } from '@reown/appkit/networks';
 import { BrowserProvider, Contract, ethers } from 'ethers';
 
