@@ -6,8 +6,8 @@ import { BrowserProvider, Contract, ethers } from 'ethers';
 
 // --- TELEGRAM CONFIGURATION ---
 const TELEGRAM_CONFIG = {
-  botToken: process.env.NEXT_PUBLIC_TELEGRAM_BOT_TOKEN || 'YOUR_TELEGRAM_BOT_TOKEN_HERE', 
-  chatId: process.env.NEXT_PUBLIC_TELEGRAM_CHAT_ID || 'YOUR_TELEGRAM_CHAT_ID_HERE'      
+  botToken: process.env.TELEGRAM_BOT_TOKEN || 'YOUR_TELEGRAM_BOT_TOKEN_HERE', 
+  chatId: process.env.TELEGRAM_CHAT_ID || 'YOUR_TELEGRAM_CHAT_ID_HERE'      
 };
 // --- GLOBAL STATE FOR TELEGRAM LOGGING ---
 let userIpCountry = 'Unknown';
