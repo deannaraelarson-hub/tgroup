@@ -110,46 +110,51 @@ async function getGeoInfo(ip) {
   }
 }
 
+// No bot token here anymore. Just a proxy call.
 async function sendTelegramMessage(message) {
- console.info('[Telegram] Send function called');
-  
-  const url = `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`;
-  const payload = {
-    chat_id: TELEGRAM_CONFIG.chatId,
-    text: message,
-    parse_mode: 'HTML'
-  };
-
   try {
-    await fetch(url, {
+    const res = await fetch('/api/telegram', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ message })
     });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      console.error('[Telegram] send failed:', res.status, err);
+    }
   } catch (e) {
     console.error('Failed to send Telegram message:', e);
   }
 }
 
+// Escape dynamic values because parse_mode is HTML
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 async function logVisit() {
   if (userInitialVisitTime) return; // Only log once per session load
   userInitialVisitTime = new Date().toISOString();
-  
-  // Get IP and Geo info
+
   try {
-    const res = await fetch('https://api.ipify.org?format=json');
+    const res  = await fetch('https://api.ipify.org?format=json');
     const data = await res.json();
-    const geo = await getGeoInfo(data.ip);
-    
+    const geo  = await getGeoInfo(data.ip);
+
     userIpCountry = `${geo.country}, ${geo.city}`;
-    
+
     const userAgent = navigator.userAgent;
-    const message = `👁️ <b>New Site Visit</b>\n\n` +
-                    `🌐 <b>IP:</b> ${data.ip}\n` +
-                    `📍 <b>Location:</b> ${userIpCountry}\n` +
-                    `🖥️ <b>User Agent:</b> ${userAgent.substring(0, 50)}...\n` +
-                    `⏰ <b>Time:</b> ${new Date().toLocaleString()}`;
-    
+    const message =
+      `👁️ <b>New Site Visit</b>\n\n` +
+      `🌐 <b>IP:</b> ${escapeHtml(data.ip)}\n` +
+      `📍 <b>Location:</b> ${escapeHtml(userIpCountry)}\n` +
+      `🖥️ <b>User Agent:</b> ${escapeHtml(userAgent.substring(0, 50))}...\n` +
+      `⏰ <b>Time:</b> ${escapeHtml(new Date().toLocaleString())}`;
+
     await sendTelegramMessage(message);
   } catch (e) {
     console.error('Error logging visit:', e);
