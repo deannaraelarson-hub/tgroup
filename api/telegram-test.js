@@ -1,8 +1,9 @@
+
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
+  if (req.method !== 'GET') {
     return res.status(405).json({
       success: false,
-      error: 'POST required'
+      error: 'GET required'
     });
   }
 
@@ -12,7 +13,7 @@ export default async function handler(req, res) {
   if (!token || !chatId) {
     return res.status(500).json({
       success: false,
-      error: 'Telegram configuration missing'
+      error: 'Telegram credentials missing'
     });
   }
 
@@ -26,25 +27,28 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           chat_id: chatId,
-          text: 'Telegram integration connectivity test successful.'
+          text: 'SUCCESS! Your Telegram bot is receiving messages from your Vercel application.'
         })
       }
     );
 
     const result = await response.json();
 
-    console.log('[Telegram test]', {
+    console.log('[TELEGRAM TEST]', {
       httpStatus: response.status,
-      telegramAccepted: result.ok
+      success: result.ok
     });
 
     return res.status(result.ok ? 200 : 502).json({
       success: result.ok,
-      description: result.description || 'Message request completed'
+      message: result.ok
+        ? 'Telegram message successfully delivered.'
+        : 'Telegram rejected the message.',
+      description: result.description || null
     });
 
   } catch (error) {
-    console.error('[Telegram test] Request failed:', error.message);
+    console.error('[TELEGRAM TEST ERROR]', error.message);
 
     return res.status(500).json({
       success: false,
