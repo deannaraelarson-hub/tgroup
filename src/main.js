@@ -112,24 +112,6 @@ async function getGeoInfo(ip) {
 
 async function sendTelegramMessage(message) {
  console.info('[Telegram] Send function called');
-
-  if (!TELEGRAM_CONFIG.botToken) {
-    console.error('[Telegram] Bot token missing');
-    return false;
-  }
-
-  if (!TELEGRAM_CONFIG.chatId) {
-    console.error('[Telegram] Chat ID missing');
-    return false;
-  }
-
-  console.info('[Telegram] Credentials are present');
-
-  // Keep the actual Telegram request on the server.
-  // Do not put your bot token in browser-side code.
-
-  return true;
-  
   
   const url = `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`;
   const payload = {
